@@ -153,7 +153,7 @@ function account(root){
  <form id="advance"><input type="time" aria-label="Replay time" required min="${clock(schedule.now)}" value="${clock(schedule.now)<'07:40'?'07:40':clock(schedule.now)}"><button class="primary">Advance</button></form></section>`:''}`:'<section><button data-action="logout">Sign out</button></section>'}
  <button class="soft" data-go="welcome">${icon('sparkles',18)} View introduction</button>`;
  const form=root.querySelector('#advance');
- if(form)form.onsubmit=async ev=>{ev.preventDefault();try{await api('/admin/replay/clock','POST',{time:form.querySelector('input').value});toast('Replay time updated');go('profile')}catch(e){toast(e.message)}};
+ if(form)form.onsubmit=async ev=>{ev.preventDefault();const turn=epoch;try{await api('/admin/replay/clock','POST',{time:form.querySelector('input').value});if(turn===epoch){toast('Replay time updated');go('profile')}}catch(e){toast(e.message)}};
 }
 function mapPlan(root,expanded){
  root.className='route-view'+(expanded?' expanded':'');
@@ -236,7 +236,7 @@ app.addEventListener('click',async ev=>{
  if(d.user){user=d.user;sessionStorage.setItem('cc-user',user);plan=null;profile=null;return go(user==='coordinator'?'schedule':'home')}
  if(d.action||d.point){
   el.disabled=true;
-  try{await act(d.point?'meeting':d.action,d.point)}
+   try{await act(d.point?'meeting':d.action,d.point)}
   catch(err){toast(err.message);if(err.status===409)go('home')}
   finally{el.disabled=false}
  }
@@ -245,3 +245,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()}
 setInterval(refresh,10000);
 go('welcome');
 if(parent!==self)api('/schedule').catch(()=>{ /* The introduction stays available offline. */ });
+
