@@ -1,0 +1,95 @@
+@font-face{font-family:Manrope;src:url(vendor/manrope.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Editorial;src:url(vendor/serif.woff2);font-style:italic;font-weight:200 900;font-display:swap}
+:root,.sch,.cj-wrap{--blue:#6441e8;--ink:#191722;--muted:#696779;--line:#ebe9f0;--soft:#f6f5fa;--cj-blue:var(--blue);--cj-ink:var(--ink);--cj-muted:var(--muted);font-family:Manrope,system-ui,sans-serif;font-weight:500;color:var(--ink)}
+:root{background:#f9f9fc;letter-spacing:-.016em}
+button,a,input,select{letter-spacing:inherit}
+button{font-weight:730}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#8972ef}
+h1,h2,.brand,.pickup b,.times b,.sch-time strong{font-weight:800}
+h1,h2,.intro-text h1,.sch h1,.cj-sheet h1{letter-spacing:-.048em;line-height:1.13}
+.brand{letter-spacing:-.052em}
+.welcome{background:#e5defa}
+.intro-nav .brand,.links button{background:#fffffff2;box-shadow:0 6px 24px #2417370f}
+.intro-text h1{font-size:clamp(37px,4.2vw,70px);line-height:1.1}
+.intro-text em{font:italic 540 1.075em/1 Editorial,Georgia,serif;letter-spacing:-.05em;color:#633fda}
+.intro-text p{font-size:clamp(16px,1.3vw,21px);color:#605d6a}
+.next{width:auto;aspect-ratio:auto;padding:0 26px;background:#21192f;border-radius:18px;height:60px;gap:22px}
+.next span{position:static;clip-path:none;width:auto;height:auto;font-size:16px;font-weight:730}
+.next svg{width:23px;height:23px;stroke-width:2}
+.next:hover,.primary:hover,.cj-cta:hover{background:#4224bc;color:white}
+.next:hover svg{transform:translateX(3px)}
+.steps [aria-current=step] i{background:#7151e8}
+.steps i{height:5px;background:#dedbe8;width:12px}
+.demo-graphic,.s2 .demo-graphic{background:linear-gradient(158deg,#e8e2ffd9,#d5ccf5cc);backdrop-filter:blur(30px)}
+.demo-route i,.demo-ticket .ticket-icon,.pickup>span,.big-avatar{color:var(--blue);background:#f1edff}
+.demo-route i{background:white}
+.shell{background:radial-gradient(ellipse at 48% -35%,#ebe5ff 0%,#f9f8fb 62%);min-height:100svh}
+.topbar{max-width:1720px;margin:auto}
+.avatar{color:#5234c0;background:#e7defe;font-weight:800}
+.badge{border:1px solid #e8e5ed;background:#ffffffc2;font-size:12px;color:#5d596b}
+.dock{box-shadow:0 3px 5px #1a0e3006,0 12px 42px #1a0e3017;border:1px solid #e8e4f0b8}
+.dock button{color:#747083;font-weight:660}
+.dock button[aria-current]{background:#efeaff;color:#5632d2;font-weight:780}
+.dock button[aria-current] svg{fill:#6940de15;stroke-width:2.3}
+.journey .cj-wrap{box-shadow:0 12px 50px #3721620b,0 1px 2px #3721620b;background:radial-gradient(ellipse at 50% -10%,#fcfaff12,#dcd3ff85 64%),linear-gradient(145deg,#c9bdff,#f5efff 70%);border:1px solid #eae6f3}
+.cj-hero{isolation:isolate;overflow:hidden}
+.cj-hero:before,.cj-hero:after{content:"";position:absolute;width:135%;height:190%;border:1px solid #ffffffb0;border-radius:50%;transform:rotate(-21deg);top:35%;z-index:-1}
+.cj-hero:after{transform:rotate(24deg);top:49%}
+.cj-illustration{background:linear-gradient(156deg,#fff,#f4efff);color:#6744e8;box-shadow:0 12px 30px #402a8521,inset 0 -3px 4px #bba9fa24;transform:rotate(-7deg)}
+.cj-illustration svg{stroke-width:1.75;fill:#8750ee13}
+.cj-progress .active{background:#6441e8}
+.cj-sheet{gap:16px}
+.cj-sheet p{font-size:15px}
+.cj-sheet label,.cj-sheet legend{font-weight:720}
+.cj-sheet input:not([type=checkbox],[type=radio]),.cj-sheet select,.sch select,.sch textarea,.sch input:not([type=checkbox]):not([type=file]){border-color:#dedce5;background:#fbfbfd;font-weight:580;border-radius:13px}
+.cj-tabs{padding:4px;background:#f3f2f7;border-radius:16px;gap:2px}
+.cj-tabs button{color:#676377;background:none;border:1px solid transparent;font-size:14px;border-radius:13px;min-height:41px}
+.cj-tabs button[aria-pressed=true]{color:#5934cb;background:white;border:1px solid #e6def6;box-shadow:0 2px 5px #2d195c0f}
+.cj-candidate,.cj-cab,.cj-notice{background:#f6f3ff;color:#402880}
+.cj-sheet fieldset{border-color:#e8e3f4}
+.cj-wrap .cj-cta,.primary{border-radius:16px;background:#251d35;color:#fff;font-weight:750}
+.cj-wrap .cj-cta{min-height:55px;justify-content:center;gap:13px;padding:12px}
+.cj-cta>span:last-child{background:none;width:auto;height:auto}
+.cj-link,.ride-top small,.ride-top button,.sch-kicker{color:#5e3acf}
+.cj-search .cj-radar{margin:50px auto 40px}
+.cj-ring{border-color:#8460e794}
+.cj-sweep{background:conic-gradient(from 0deg,transparent 250deg,#8855ed0a 280deg,#8443ff61 359deg,#7d43e2 360deg)}
+.cj-signal{color:#633ae8;background:white;border-color:white;box-shadow:0 5px 18px #4d1a991c}
+.cj-signal-me{background:#6d46ef;color:white}
+.soft,.waiting,.person-grid button,.options button,.sch-pill{color:#423c57;background:#f4f2f8}
+.selected{background:#eee8ff!important;color:#5226c5!important}
+.action-row button{border-radius:14px}
+.sch-line:before{background:#c9baff}
+.sch-panel,.account section,#ride{box-shadow:0 8px 32px #30184508,0 1px 3px #2a184408;border-color:#ece9f0}
+.times{font-variant-numeric:tabular-nums;border-color:#ece9f0}
+#ride p{color:#696477}
+#ride details{color:#6d647b}
+@media(min-width:851px){
+ .shell:has(.route-view){padding-bottom:0}
+ .route-view{grid-template-columns:minmax(350px,440px) 1fr;padding:0 3.2% 28px;gap:22px}
+ .route-view #ride{grid-column:1;grid-row:1}
+ .map-host{grid-column:2;grid-row:1;height:calc(100svh - 106px);border-radius:28px}
+ .expanded #ride{bottom:110px}
+ .topbar{padding:18px 3.4%}
+ .shell:has(.route-view) .dock{bottom:43px}
+ .shell:has(.route-view:not(.expanded)) .dock{left:calc(50% + 226px)}
+ .journey .cj-hero{min-height:205px}
+ .journey .cj-sheet{padding:32px 36px 37px}
+ .cj-sheet h1{font-size:33px}
+ #content.journey{max-width:510px}
+}
+@media(max-width:850px){
+ .next{height:52px;padding:0 20px;border-radius:16px;gap:14px}
+ .next span{font-size:15px}.next svg{width:19px;height:19px}
+ .intro-text h1{font-size:clamp(31px,8.9vw,42px);letter-spacing:-.05em}
+ .intro-text p{font-size:16px}
+ .topbar .brand{font-size:17px}
+ .shell .route-view:not(.expanded) #ride{border-radius:28px;padding-top:18px}
+ .ride-top small,.ride-top button{font-size:13px}
+ .dock{border-radius:26px}
+ .dock button{border-radius:20px}
+ #content.journey{width:94%}
+ .cj-sheet{gap:14px}
+}
+@media(max-width:370px){.next{height:48px;padding:0 14px}.intro-text p{font-size:15px}.previous{width:37px}.advance{gap:5px}.cj-tabs button{font-size:12px}}
+@media(max-height:640px) and (max-width:600px){.intro-text h1{font-size:28px}.intro-body{padding:20px 6%}}

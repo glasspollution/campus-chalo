@@ -1,0 +1,4 @@
+[
+ [0.3,6.4,"In our AWS design, EventBridge triggers Lambda to check for delays and update trips in DynamoDB."],
+ [6.6,12.8,"Cognito verifies students. API Gateway sends their requests to Lambda. Bedrock can help rank cab groups."]
+]

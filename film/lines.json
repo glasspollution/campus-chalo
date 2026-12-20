@@ -1,0 +1,152 @@
+[
+ [
+  0.9,
+  5.9,
+  "Winter fog rolls into Patna. Aarav's train slows to a crawl."
+ ],
+ [
+  6.2,
+  10.3,
+  "His train can run late. The campus bus won't wait."
+ ],
+ [
+  10.6,
+  14.9,
+  "Miss it, and he could spend hours in the cold."
+ ],
+ [
+  15.6,
+  20,
+  "Meet Campus Chalo, an AI-assisted travel planner."
+ ],
+ [
+  20.5,
+  24.8,
+  "Should Aarav take the bus, or share a cab? With whom?"
+ ],
+ [
+  25.1,
+  30.7,
+  "He signs up, then chooses how he's getting to Patna."
+ ],
+ [
+  31,
+  37.5,
+  "He can enter an arrival time, look up a flight, or confirm his train."
+ ],
+ [
+  38,
+  42.8,
+  "He needs fifteen minutes to get from the platform to the gate."
+ ],
+ [
+  43,
+  47.9,
+  "He'll wait up to forty-five minutes, and he's open to sharing a cab."
+ ],
+ [
+  48.3,
+  53.9,
+  "Meanwhile, the student coordinator uploads today's spreadsheet and checks the departures."
+ ],
+ [
+  54.3,
+  57.9,
+  "One tap publishes the timetable for everyone."
+ ],
+ [
+  58.1,
+  62.9,
+  "The agent checks the bus first. Can Aarav reach the gate before boarding closes?"
+ ],
+ [
+  63.3,
+  68.7,
+  "Aarav's due in at eight ten. He'll reach Gate A by eight twenty-five."
+ ],
+ [
+  69.1,
+  74.5,
+  "That's fifteen minutes before boarding closes for the eight forty-five bus."
+ ],
+ [
+  75,
+  77.9,
+  "The bus fits. Aarav selects it."
+ ],
+ [
+  78.6,
+  84.5,
+  "Then the fog thickens. A seventy-minute delay wipes out his connection."
+ ],
+ [
+  85,
+  90.1,
+  "The agent checks again. He'll reach the gate at nine thirty-five."
+ ],
+ [
+  90.5,
+  95.9,
+  "The next bus? Noon. That's two hours and twenty-five minutes in the cold."
+ ],
+ [
+  96.6,
+  101.9,
+  "So who rides together? The agent first finds groups that can actually meet."
+ ],
+ [
+  102,
+  107.6,
+  "When several options fit, an AI agent can choose between them using Amazon Bedrock."
+ ],
+ [
+  107.7,
+  111.95,
+  "It weighs group size, transfer time and waiting."
+ ],
+ [
+  112.5,
+  117.6,
+  "Here, three classmates can meet at Gate A. Isha's at the airport."
+ ],
+ [
+  118.3,
+  123.4,
+  "Kabir has another ride. He declines, and that proposal closes."
+ ],
+ [
+  123.8,
+  128.8,
+  "The agent pairs Aarav with Meera. They each get a fresh proposal."
+ ],
+ [
+  129.1,
+  134.5,
+  "Aarav accepts. Only when Meera agrees too is the plan confirmed."
+ ],
+ [
+  135.3,
+  140.8,
+  "Now they can choose to share their locations with each other."
+ ],
+ [
+  141.1,
+  147.5,
+  "On the map, they can see each other and the meeting point. Gate A."
+ ],
+ [
+  148.1,
+  154.5,
+  "No more guessing which exit. They find each other, and book their own cab."
+ ],
+ [
+  155.6,
+  159.9,
+  "Winter fog changed the journey. They still made it back."
+ ],
+ [
+  160.5,
+  164.9,
+  "Campus Chalo. Back to campus, together."
+ ]
+]

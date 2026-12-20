@@ -1,0 +1,91 @@
+{
+  "mode": "synthetic",
+  "date": "2026-12-20",
+  "timezone": "Asia/Kolkata",
+  "campus_id": "CAMPUS",
+  "description": "Local clock times. Fictional stops, service IDs and verified test accounts. One seat each, light bags. Batch t0 before matching. All opt into cab fallback.",
+  "students": [
+    {
+      "id": "aarav",
+      "mode": "train",
+      "service": "DEMO-T1",
+      "stop": "PNBE_A",
+      "eta": "08:10",
+      "buffer": 15,
+      "wait": 45
+    },
+    {
+      "id": "meera",
+      "mode": "manual",
+      "service": null,
+      "stop": "PNBE_A",
+      "eta": "09:45",
+      "buffer": 0,
+      "wait": 30
+    },
+    {
+      "id": "kabir",
+      "mode": "manual",
+      "service": null,
+      "stop": "PNBE_A",
+      "eta": "09:40",
+      "buffer": 0,
+      "wait": 30
+    },
+    {
+      "id": "isha",
+      "mode": "flight",
+      "service": "DEMO-F1",
+      "stop": "PAT_A",
+      "eta": "09:10",
+      "buffer": 35,
+      "wait": 45
+    }
+  ],
+  "events": [
+    [
+      "07:30",
+      "initial_snapshot",
+      "aarav",
+      "B1"
+    ],
+    [
+      "07:40",
+      "eta_update",
+      "aarav",
+      "09:20"
+    ],
+    [
+      "07:41",
+      "decline",
+      "kabir",
+      "v1"
+    ],
+    [
+      "07:42",
+      "accept",
+      "aarav",
+      "v2"
+    ],
+    [
+      "07:43",
+      "accept",
+      "meera",
+      "v2"
+    ]
+  ],
+  "expected": {
+    "initial": "Aarav B1, Meera and Kabir waiting, Isha waiting separately",
+    "v1": [
+      "aarav",
+      "meera",
+      "kabir"
+    ],
+    "v2": [
+      "aarav",
+      "meera"
+    ],
+    "meet": "09:45",
+    "booked": false
+  }
+}

@@ -1,0 +1,4 @@
+run_id,service_date,stop_id,campus_id,departure_ist,cutoff_min,status,capacity_state,landmark
+B1,2026-12-20,PNBE_A,CAMPUS,08:45,5,active,unknown,Demo Gate A
+B2,2026-12-20,PNBE_A,CAMPUS,12:00,5,active,unknown,Demo Gate A
+B3,2026-12-20,PAT_A,CAMPUS,11:30,5,active,unknown,Demo Airport Pickup A

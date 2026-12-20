@@ -1,0 +1,128 @@
+1
+00:00:00,900 --> 00:00:05,900
+Winter fog rolls into Patna. Aarav's train slows to a crawl.
+
+2
+00:00:06,200 --> 00:00:10,300
+His train can run late. The campus bus won't wait.
+
+3
+00:00:10,600 --> 00:00:14,900
+Miss it, and he could spend hours in the cold.
+
+4
+00:00:15,600 --> 00:00:20,000
+Meet Campus Chalo, an AI-assisted travel planner.
+
+5
+00:00:20,500 --> 00:00:24,800
+Should Aarav take the bus, or share a cab? With whom?
+
+6
+00:00:25,100 --> 00:00:30,700
+He signs up, then chooses how he's getting to Patna.
+
+7
+00:00:31,000 --> 00:00:37,500
+He can enter an arrival time, look up a flight, or confirm his train.
+
+8
+00:00:38,000 --> 00:00:42,800
+He needs fifteen minutes to get from the platform to the gate.
+
+9
+00:00:43,000 --> 00:00:47,900
+He'll wait up to forty-five minutes, and he's open to sharing a cab.
+
+10
+00:00:48,300 --> 00:00:53,900
+Meanwhile, the student coordinator uploads today's spreadsheet and checks the departures.
+
+11
+00:00:54,300 --> 00:00:57,900
+One tap publishes the timetable for everyone.
+
+12
+00:00:58,100 --> 00:01:02,900
+The agent checks the bus first. Can Aarav reach the gate before boarding closes?
+
+13
+00:01:03,300 --> 00:01:08,700
+Aarav's due in at eight ten. He'll reach Gate A by eight twenty-five.
+
+14
+00:01:09,100 --> 00:01:14,500
+That's fifteen minutes before boarding closes for the eight forty-five bus.
+
+15
+00:01:15,000 --> 00:01:17,900
+The bus fits. Aarav selects it.
+
+16
+00:01:18,600 --> 00:01:24,500
+Then the fog thickens. A seventy-minute delay wipes out his connection.
+
+17
+00:01:25,000 --> 00:01:30,100
+The agent checks again. He'll reach the gate at nine thirty-five.
+
+18
+00:01:30,500 --> 00:01:35,900
+The next bus? Noon. That's two hours and twenty-five minutes in the cold.
+
+19
+00:01:36,600 --> 00:01:41,000
+So who rides together? The agent first finds groups that can actually meet.
+
+20
+00:01:41,300 --> 00:01:47,400
+In our AWS design, EventBridge triggers Lambda to check for delays and update trips in DynamoDB.
+
+21
+00:01:47,600 --> 00:01:53,800
+Cognito verifies students. API Gateway sends their requests to Lambda. Bedrock can help rank cab groups.
+
+22
+00:01:55,000 --> 00:02:00,600
+When several options fit, an AI agent can choose between them using Amazon Bedrock.
+
+23
+00:02:00,700 --> 00:02:04,950
+It weighs group size, transfer time and waiting.
+
+24
+00:02:05,500 --> 00:02:10,600
+Here, three classmates can meet at Gate A. Isha's at the airport.
+
+25
+00:02:11,300 --> 00:02:16,400
+Kabir has another ride. He declines, and that proposal closes.
+
+26
+00:02:16,800 --> 00:02:21,800
+The agent pairs Aarav with Meera. They each get a fresh proposal.
+
+27
+00:02:22,100 --> 00:02:27,500
+Aarav accepts. Only when Meera agrees too is the plan confirmed.
+
+28
+00:02:28,300 --> 00:02:33,800
+Now they can choose to share their locations with each other.
+
+29
+00:02:34,100 --> 00:02:40,500
+On the map, they can see each other and the meeting point. Gate A.
+
+30
+00:02:41,100 --> 00:02:47,500
+No more guessing which exit. They find each other, and book their own cab.
+
+31
+00:02:48,600 --> 00:02:52,900
+Winter fog changed the journey. They still made it back.
+
+32
+00:02:53,500 --> 00:02:57,900
+Campus Chalo. Back to campus, together.
+

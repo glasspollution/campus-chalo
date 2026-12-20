@@ -1,0 +1,15 @@
+**/*.sqlite3*
+**/*.db
+**/__pycache__/
+**/*.pyc
+**/.env*
+.aws-sam/
+.venv/
+.ui-tools/
+film/
+public/
+tests/
+*.md
+web/art/campus.png
+.git/
+

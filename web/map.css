@@ -1,0 +1,170 @@
+.campus-map {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --map-ink: #2a263b;
+  --map-accent: #6441e8;
+  background: #f3f1eb;
+  color: var(--map-ink);
+  min-height: 240px;
+}
+.campus-map-static, .campus-map-live {
+  position: absolute;
+  inset: 0;
+}
+.campus-map-static {
+  background: #f3f1eb url('./vendor/patna-map.svg') center 56% / cover no-repeat;
+}
+.campus-map-live.leaflet-container {
+  background: #f3f1eb;
+  font-family: inherit;
+}
+.campus-map-tiles {
+  filter: saturate(.67) contrast(.92) brightness(1.06);
+}
+.campus-map-pill, .campus-map-buttons, .campus-map-links, .campus-map-credit {
+  position: absolute;
+  z-index: 500;
+}
+.campus-map-pill, .campus-map-buttons button, .campus-map-links a, .campus-map-links button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #ffffffed;
+  color: var(--map-ink);
+  background: #fffffff2;
+  box-shadow: 0 2px 3px #3c38431a, 0 7px 20px #30303c15, inset 0 1px 0 #fff;
+  backdrop-filter: blur(16px) saturate(1.25);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.campus-map-pill {
+  left: 16px;
+  top: 16px;
+  min-height: 42px;
+  padding: 0 16px 0 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.campus-map-pill svg, .campus-map-buttons button:first-child, .campus-map-links svg {
+  color: var(--map-accent);
+}
+.campus-map-buttons {
+  right: 16px;
+  top: 16px;
+  display: grid;
+  gap: 8px;
+}
+.campus-map-buttons button {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  cursor: pointer;
+}
+.campus-map-links {
+  left: 16px;
+  top: 62px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 80px);
+}
+.campus-map-links a, .campus-map-links button {
+  min-height: 34px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+.campus-map-buttons button:hover, .campus-map-links a:hover, .campus-map-links button:hover {
+  background: #faf7ff;
+}
+.campus-map-links [hidden] {
+  display: none;
+}
+.campus-map-credit {
+  left: 17px;
+  bottom: 52px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: #ffffffe8;
+  color: #435367;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.campus-map-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+.campus-map button:focus-visible, .campus-map a:focus-visible {
+  outline: 2px solid var(--map-accent);
+  outline-offset: 3px;
+}
+.campus-pin {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  box-sizing: border-box;
+  color: white;
+  background: linear-gradient(150deg, #8767fb, #5935d9);
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 3px #3d28664d, 0 6px 16px #3d286632, inset 0 1px 1px #ffffff44;
+}
+.campus-pin.peer { background: linear-gradient(150deg, #5f9ef2, #2864d6); }
+.campus-pin.origin { background: #45667d; }
+.campus-pin-label {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 9px;
+  background: #fffffff5;
+  color: var(--map-ink);
+  border: 1px solid white;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px #3d286622;
+  white-space: nowrap;
+  font: 800 11px/1.4 Manrope, system-ui, sans-serif;
+}
+.campus-map-poi {
+  pointer-events: none;
+  color: #615e63;
+  font: 750 11px/1.15 Manrope, system-ui, sans-serif;
+  text-align: center;
+  text-shadow: 0 1px 1px #fffc, 0 0 4px #fff, 0 0 7px #fff;
+}
+.campus-map-poi span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.campus-map-poi .park { color: #45694e; }
+.campus-map-poi .museum { color: #806843; }
+.campus-map-poi .transit { color: #3d6485; }
+.campus-map-poi .river {
+  color: #487e9c;
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: .08em;
+  transform: rotate(-7deg);
+  text-shadow: 0 1px 3px #cfedf7;
+}
+.campus-map-poi .district {
+  font-size: 10px;
+  color: #6d6871;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.campus-map-poi .city {
+  color: #514b57;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-size: 16px;
+}

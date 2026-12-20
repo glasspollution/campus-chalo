@@ -1,0 +1,191 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Campus Chalo pilot API and optional refresh worker
+
+Parameters:
+  JwtIssuer:
+    Type: String
+    Default: ''
+  JwtAudience:
+    Type: String
+    Default: ''
+  MembersJson:
+    Type: String
+    NoEcho: true
+    Default: '{}'
+  MeetingPointsJson:
+    Type: String
+    Default: '{}'
+  RefreshState:
+    Type: String
+    Default: DISABLED
+    AllowedValues: [ENABLED, DISABLED]
+  FrontendOrigin:
+    Type: String
+    Default: http://localhost:3000
+  FeedSecretArn:
+    Type: String
+    Default: ''
+  BedrockModelArn:
+    Type: String
+    Default: ''
+
+Conditions:
+  CreatePool: !Equals [!Ref JwtIssuer, '']
+  HasFeedSecret: !Not [!Equals [!Ref FeedSecretArn, '']]
+  HasBedrockModel: !Not [!Equals [!Ref BedrockModelArn, '']]
+
+Resources:
+  CampusPool:
+    Type: AWS::Cognito::UserPool
+    Condition: CreatePool
+    Properties:
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+      UserPoolTags:
+        Project: campus-chalo
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 14
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+  CampusClient:
+    Type: AWS::Cognito::UserPoolClient
+    Condition: CreatePool
+    Properties:
+      UserPoolId: !Ref CampusPool
+      GenerateSecret: false
+      PreventUserExistenceErrors: ENABLED
+      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      EnableTokenRevocation: true
+      AccessTokenValidity: 1
+      IdTokenValidity: 1
+      RefreshTokenValidity: 1
+  State:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      DeletionProtectionEnabled: true
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      Tags:
+        - Key: Project
+          Value: campus-chalo
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+      DefinitionBody:
+        openapi: 3.0.1
+        info:
+          title: Campus Chalo
+          version: '1'
+        paths: {}
+      CorsConfiguration:
+        AllowOrigins: [!Ref FrontendOrigin]
+        AllowHeaders: [Authorization, Content-Type, Idempotency-Key]
+        AllowMethods: [GET, POST, PATCH, PUT, DELETE, OPTIONS]
+      Auth:
+        DefaultAuthorizer: CampusIdentity
+        Authorizers:
+          CampusIdentity:
+            IdentitySource: '$request.header.Authorization'
+            JwtConfiguration:
+              issuer: !If [CreatePool, !Sub 'https://cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${CampusPool}', !Ref JwtIssuer]
+              audience:
+                - !If [CreatePool, !Ref CampusClient, !Ref JwtAudience]
+      Tags:
+        Project: campus-chalo
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: python3.12
+      Handler: backend.server.lambda_handler
+      CodeUri: campus-chalo.zip
+      Timeout: 45
+      MemorySize: 256
+      ReservedConcurrentExecutions: 5
+      Tags:
+        Project: campus-chalo
+      Environment:
+        Variables:
+          CAMPUS_TABLE: !Ref State
+          CAMPUS_MEMBERS_JSON: !Ref MembersJson
+          CAMPUS_MEETING_POINTS_JSON: !Ref MeetingPointsJson
+          CAMPUS_FEED_SECRET_ARN: !Ref FeedSecretArn
+          CAMPUS_BEDROCK_MODEL: !Ref BedrockModelArn
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem]
+              Resource: !GetAtt State.Arn
+            - !If
+              - HasFeedSecret
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref FeedSecretArn
+              - !Ref AWS::NoValue
+            - !If
+              - HasBedrockModel
+              - Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Ref BedrockModelArn
+              - !Ref AWS::NoValue
+      Events:
+        Timetable:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /schedule
+            Method: GET
+            Auth:
+              Authorizer: NONE
+        ApplicationRoutes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /{proxy+}
+            Method: ANY
+        Preflight:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /{proxy+}
+            Method: OPTIONS
+            Auth:
+              Authorizer: NONE
+        Refresh:
+          Type: Schedule
+          Properties:
+            State: !Ref RefreshState
+            Schedule: rate(1 minute)
+            RetryPolicy:
+              MaximumEventAgeInSeconds: 120
+              MaximumRetryAttempts: 1
+
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ApiFunction}
+      RetentionInDays: 7
+
+Outputs:
+  UserPool:
+    Condition: CreatePool
+    Value: !Ref CampusPool
+  UserPoolClient:
+    Condition: CreatePool
+    Value: !Ref CampusClient
+  BaseUrl:
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}
